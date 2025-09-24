@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}~/about{% endblock %}
+{% block content %}
+  <h1 class="text-green-400">~/about</h1>
+
+  <div class="mt-6 space-y-6 text-gray-300 max-w-3xl">
+    <p>
+      Hey, I’m <span class="text-blue-400 font-semibold">Robb</span> — an 
+      <span class="text-green-400">Information Technology student</span> at Rio Hondo College, 
+      working toward graduating in 2027. I’m passionate about 
+      <span class="text-green-400">cybersecurity, hacking, and building software</span> that solves real problems.
+    </p>
+
+    <p>
+      By day I’m a <span class="text-blue-400">Shift Lead</span> at Panda Express, 
+      and by night I dive deep into code, capture-the-flag challenges, 
+      and my personal projects — from portfolio websites to 
+      <span class="text-green-400">bug bounty research</span>.
+    </p>
+
+    <p>
+      Outside of tech, I’m big into the gym 💪, anime (current favorite: 
+      <span class="text-blue-400">Tower of God</span>), and of course, sushi 🍣.  
+      My motto? <span class="text-green-400 font-semibold">No Plan B.</span>
+    </p>
+
+    <p>
+      This portfolio is my space to document projects, experiments, and the journey.  
+      If you’re into security, hacking, or just want to connect — check out my 
+      <a href="{{ url_for('main.contact') }}" class="text-blue-400 hover:underline">contact page</a>.
+    </p>
+  </div>
+{% endblock %}

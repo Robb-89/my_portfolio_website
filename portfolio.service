@@ -1,0 +1,13 @@
+[Unit]
+Description=Gunicorn instance to serve your portfolio
+After=network.target
+
+[Service]
+User=robb
+Group=www-data
+WorkingDirectory=/home/robb/my_website
+ExecStart=/usr/bin/gunicorn "wsgi:app" --workers 3 --bind 127.0.0.1:8080
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

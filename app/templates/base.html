@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}~/portfolio{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.0/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body { background:#0a0a0a; color:#93c5fd; font-family:'Courier New', monospace; }
+    a { color:#60a5fa; text-decoration:underline; }
+    a:hover { color:#93c5fd; }
+    .nav { background:#111; padding:1rem; border-bottom:1px solid #222; }
+    .nav a { margin-right:1.5rem; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="nav text-blue-500">
+    <nav>
+      <a href="{{ url_for('main.index') }}">~/</a>
+      <a href="{{ url_for('main.about') }}">about</a>
+      <a href="{{ url_for('main.projects') }}">projects</a>
+      <a href="{{ url_for('main.tech') }}">tech</a>
+      <a href="{{ url_for('main.contact') }}">contact</a>
+      <a href="{{ url_for('main.blog_index') }}">blog</a>
+    </nav>
+  </header>
+
+  <!-- Content -->
+  <main class="p-8 max-w-4xl mx-auto">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center mt-24 text-blue-900 text-sm">
+    &copy; {{ year }} Robb · ~/portfolio
+  </footer>
+</body>
+</html>

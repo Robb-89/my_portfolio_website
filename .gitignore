@@ -1,0 +1,25 @@
+cat > .gitignore <<'EOF'
+# Secrets / env
+.env
+.env.local
+secrets.json
+config/*.key
+*.pem
+
+# Editor / system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node/Python build
+node_modules/
+__pycache__/
+dist/
+EOF
+
+cat > README.md <<'EOF'
+# robertm.dev — Personal Portfolio
+
+Source for my personal site (robertm.dev). Contains project pages, demo artifacts and deployment notes.
+EOF

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="text-2xl font-bold mb-6">New Blog Post</h1>
+
+  <form method="POST" action="{{ url_for('main.blog_new') }}" class="space-y-6 max-w-2xl mx-auto">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <!-- Title -->
+    <div>
+      <label for="title" class="block text-green-400 mb-2">Title</label>
+      <input type="text" id="title" name="title" required
+             class="w-full p-3 bg-black border border-green-400 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-green-400">
+    </div>
+
+    <!-- Content -->
+    <div>
+      <label for="content" class="block text-green-400 mb-2">Content</label>
+      <textarea id="content" name="content" rows="10" required
+                class="w-full p-3 bg-black border border-green-400 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-green-400"></textarea>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center space-x-4">
+      <button type="submit"
+              class="px-6 py-2 bg-green-600 text-black font-bold rounded-md hover:bg-green-400 transition">
+        Publish
+      </button>
+      <a href="{{ url_for('main.blog_index') }}" class="text-blue-400 hover:underline">Cancel</a>
+    </div>
+  </form>
+{% endblock %}
