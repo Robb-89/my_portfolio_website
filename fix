@@ -1,25 +1,38 @@
-# 1) Fix known_hosts / ensure ~/.ssh is a proper directory
-if [ -e ~/.ssh ] && [ ! -d ~/.ssh ]; then
-  mv ~/.ssh ~/.ssh.bak
-fi
-mkdir -p ~/.ssh
-chmod 700 ~/.ssh
-touch ~/.ssh/known_hosts
-chmod 644 ~/.ssh/known_hosts
+# 1) go to repo dir
+cd /home/robb/my_portfolio_website
+
+# 2) ensure ~/.ssh is healthy
+if [ -e ~/.ssh ] && [ ! -d ~/.ssh ]; then mv ~/.ssh ~/.ssh.bak; fi
+mkdir -p ~/.ssh; chmod 700 ~/.ssh
+touch ~/.ssh/known_hosts; chmod 644 ~/.ssh/known_hosts
 ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null || true
 chmod 644 ~/.ssh/known_hosts
 
-# 2) Start ssh-agent and add common key names
-eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_ed25519 2>/dev/null || ssh-add ~/.ssh/id_rsa 2>/dev/null || true
+# 3) generate a key if none exists
+if [ ! -f ~/.ssh/id_ed25519 ]; then
+  ssh-keygen -t ed25519 -C "robertmoreno837@gmail.com" -f ~/.ssh/id_ed25519 -N ""
+  chmod 600 ~/.ssh/id_ed25519
+  chmod 644 ~/.ssh/id_ed25519.pub
+  echo "New SSH key generated."
+else
+  echo "SSH key already exists."
+fi
 
-# 3) Make sure you have a commit and 'main' branch
+# 4) add key to agent
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519 2>/dev/null || true
+ssh-add -l || true
+
+# 5) show public key (copy this and add to GitHub --> Settings → SSH and GPG keys → New SSH key)
+echo "----- COPY THIS (public key) -----"
+cat ~/.ssh/id_ed25519.pub
+echo "----- END PUBLIC KEY -----"
+
+# 6) ensure commit & branch
 git add .
-git commit -m "Initial commit: add portfolio site (safe .gitignore + README)" || echo "No new changes to commit"
+git commit -m "Initial commit: add portfolio site" || echo "No changes to commit or commit already exists"
 git branch -M main
 
-# 4) Set SSH remote (replace with your GitHub username)
+# 7) set SSH remote and push
 git remote set-url origin git@github.com:Robb-89/my_portfolio_website.git
-
-# 5) Push to GitHub
 git push -u origin main
